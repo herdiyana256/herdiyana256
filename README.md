@@ -40,6 +40,13 @@
   </tr>
     <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
+    <td>Added new <code>python/condaenv</code> extractor for Conda declarative environments (<code>environment.yml</code> / <code>environment.yaml</code>), closing a previously unsupported software inventory gap. Increased default inventory coverage by 90.5% across 12 real-world repositories, identifying 636 previously missed unique PURLs. OSV API matching across 194 manifests returned 2,620 advisory records and 1,229 distinct CVEs, subject to Conda-to-PyPI mapping limitations. (<a href="https://github.com/google/osv-scalibr/pull/2552" target="_blank">PR #2552</a>, merged via Copybara)</td>
+    <td>Google OSS VRP (PRP)</td>
+    <td>2026</td>
+  </tr>
+  
+    <tr>
+    <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
     <td>Added new <code>r/rpkg</code> extractor for CRAN and Bioconductor packages. R-based container scans (rocker/r-ver, rocker/tidyverse, bioconductor) returned zero package inventory because installed packages' <code>DESCRIPTION</code> (DCF) files were never read, so none of the OSV.dev CRAN (RSEC) advisories could match and scans returned a false clean result. The only prior R extractor, <code>r/renvlock</code>, covered only projects using renv. (<a href="https://github.com/google/osv-scalibr/pull/2040" target="_blank">PR #2040</a>)</td>
     <td>Google OSS VRP (PRP)</td>
     <td>2026</td>
