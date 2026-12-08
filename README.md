@@ -11,6 +11,7 @@
     <img src="https://www.kreasipdf.com/logo_light.png" alt="KreasiPDF Logo" height="50" />
   </a>
 </p>
+
 ---
 
 <p align="center">
@@ -38,20 +39,19 @@
     <th>Platform</th>
     <th>Year</th>
   </tr>
-    <tr>
+  <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
     <td>Added new <code>python/condaenv</code> extractor for Conda declarative environments (<code>environment.yml</code> / <code>environment.yaml</code>), closing a previously unsupported software inventory gap. Increased default inventory coverage by 90.5% across 12 real-world repositories, identifying 636 previously missed unique PURLs. OSV API matching across 194 manifests returned 2,620 advisory records and 1,229 distinct CVEs, subject to Conda-to-PyPI mapping limitations. (<a href="https://github.com/google/osv-scalibr/pull/2552" target="_blank">PR #2552</a>, merged via Copybara)</td>
     <td>Google OSS VRP (PRP)</td>
     <td>2026</td>
   </tr>
-  
-    <tr>
+  <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
     <td>Added new <code>r/rpkg</code> extractor for CRAN and Bioconductor packages. R-based container scans (rocker/r-ver, rocker/tidyverse, bioconductor) returned zero package inventory because installed packages' <code>DESCRIPTION</code> (DCF) files were never read, so none of the OSV.dev CRAN (RSEC) advisories could match and scans returned a false clean result. The only prior R extractor, <code>r/renvlock</code>, covered only projects using renv. (<a href="https://github.com/google/osv-scalibr/pull/2040" target="_blank">PR #2040</a>)</td>
     <td>Google OSS VRP (PRP)</td>
     <td>2026</td>
   </tr>
-    <tr>
+  <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
     <td>Fixed <code>os/apk</code> extractor to map the MinimOS ecosystem - MinimOS container packages were routed to Alpine, so all 142,464 MINI-* advisories on OSV.dev (9,337 distinct CVEs, 8,987 packages) were unreachable and scans returned a false clean result. (<a href="https://github.com/google/osv-scalibr/pull/2406" target="_blank">PR #2406</a>)</td>
     <td>Google OSS VRP (PRP)</td>
@@ -71,7 +71,7 @@
   </tr>
   <tr>
     <td>🔐 <b>Keycloak</b></td>
-    <td>IDOR on Identity Brokering API V1 <code>/realms/&lt;realm&gt;/broker/&lt;idp&gt;/token</code> a realm-wide read-token role instead of a per-provider check lets any client read the stored OAuth tokens of every linked identity provider (CWE-639, CWE-863)</td>
+    <td>IDOR on Identity Brokering API V1 <code>/realms/&lt;realm&gt;/broker/&lt;idp&gt;/token</code> - a realm-wide read-token role instead of a per-provider check lets any client read the stored OAuth tokens of every linked identity provider (CWE-639, CWE-863)</td>
     <td>YesWeHack</td>
     <td>2026</td>
   </tr>
@@ -89,25 +89,25 @@
   </tr>
   <tr>
     <td>📌 <b>Pinterest</b> (secor)</td>
-    <td>Path Traversal via Kafka message field in secor's <code>SplitByFieldMessageParser</code>  the attacker-controlled <code>event_type</code> field is used unsanitised as the first path component, so a Kafka producer can inject <code>../</code> to make secor write and overwrite files outside the configured storage prefix (cross-dataset overwrite in the same S3 bucket / arbitrary filesystem write, CWE-22). (<a href="https://github.com/pinterest/secor/blob/master/src/main/java/com/pinterest/secor/parser/SplitByFieldMessageParser.java#L54" target="_blank">secor source</a>)</td>
+    <td>Path Traversal via Kafka message field in secor's <code>SplitByFieldMessageParser</code> - the attacker-controlled <code>event_type</code> field is used unsanitised as the first path component, so a Kafka producer can inject <code>../</code> to make secor write and overwrite files outside the configured storage prefix (cross-dataset overwrite in the same S3 bucket / arbitrary filesystem write, CWE-22). (<a href="https://github.com/pinterest/secor/blob/master/src/main/java/com/pinterest/secor/parser/SplitByFieldMessageParser.java#L54" target="_blank">secor source</a>)</td>
     <td>Bugcrowd</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
-    <td>Fixed <code>os/rpm</code> extractor to map AlmaLinux ecosystem previously zero ALSA advisories detected across 1B+ pulled AlmaLinux container images. (<a href="https://github.com/google/osv-scalibr/pull/2148" target="_blank">PR #2148</a>)</td>
+    <td>Fixed <code>os/rpm</code> extractor to map AlmaLinux ecosystem - previously zero ALSA advisories detected across 1B+ pulled AlmaLinux container images. (<a href="https://github.com/google/osv-scalibr/pull/2148" target="_blank">PR #2148</a>)</td>
     <td>Google OSS VRP (PRP)</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
-    <td>Fixed <code>os/rpm</code> extractor to map Mageia ecosystem previously zero MGASA advisories detected across 5,900+ tracked Mageia OSV.dev entries. (<a href="https://github.com/google/osv-scalibr/pull/2199" target="_blank">PR #2199</a>)</td>
+    <td>Fixed <code>os/rpm</code> extractor to map Mageia ecosystem - previously zero MGASA advisories detected across 5,900+ tracked Mageia OSV.dev entries. (<a href="https://github.com/google/osv-scalibr/pull/2199" target="_blank">PR #2199</a>)</td>
     <td>Google OSS VRP (PRP)</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
-    <td>Fixed <code>os/rpm</code> extractor to map the openSUSE Leap ecosystem container scans previously returned zero advisories because the openSUSE OSID went unhandled. (<a href="https://github.com/google/osv-scalibr/pull/2290" target="_blank">PR #2290</a>)</td>
+    <td>Fixed <code>os/rpm</code> extractor to map the openSUSE Leap ecosystem - container scans previously returned zero advisories because the openSUSE OSID went unhandled. (<a href="https://github.com/google/osv-scalibr/pull/2290" target="_blank">PR #2290</a>)</td>
     <td>Google OSS VRP (PRP)</td>
     <td>2026</td>
   </tr>
@@ -119,13 +119,13 @@
   </tr>
   <tr>
     <td>🌐 <b>Angular CLI</b> (build-angular)</td>
-    <td>OS command injection hardening in SSR dev server builder  <code>outputPath</code> from <code>angular.json</code> was interpolated into a shell string with <code>shell: true</code>, allowing <code>$()</code> command substitution. Fixed via 3-arg <code>spawn()</code> (<a href="https://github.com/angular/angular-cli/pull/33479" target="_blank">PR #33479</a>). Classified by maintainers as hardening, not a vulnerability.</td>
+    <td>OS command injection hardening in SSR dev server builder - <code>outputPath</code> from <code>angular.json</code> was interpolated into a shell string with <code>shell: true</code>, allowing <code>$()</code> command substitution. Fixed via 3-arg <code>spawn()</code> (<a href="https://github.com/angular/angular-cli/pull/33479" target="_blank">PR #33479</a>). Classified by maintainers as hardening, not a vulnerability.</td>
     <td>Google OSS VRP</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🤖 <b>Google ADK</b> (adk-python)</td>
-    <td>Redacted the database password from <code>DatabaseSessionService</code> engine-creation errors and session-migration logs — a networked connection URI leaked its password verbatim into exceptions and logs (CWE-532). Fix extended by maintainers to query-parameter secrets and four further migration log sites. (<a href="https://github.com/google/adk-python/pull/6485" target="_blank">PR #6485</a>, merged via Copybara)</td>
+    <td>Redacted the database password from <code>DatabaseSessionService</code> engine-creation errors and session-migration logs - a networked connection URI leaked its password verbatim into exceptions and logs (CWE-532). Fix extended by maintainers to query-parameter secrets and four further migration log sites. (<a href="https://github.com/google/adk-python/pull/6485" target="_blank">PR #6485</a>, merged via Copybara)</td>
     <td>Google OSS VRP</td>
     <td>2026</td>
   </tr>
@@ -143,19 +143,19 @@
   </tr>
   <tr>
     <td>🔐 <b>Keycloak</b></td>
-    <td>Cross-client token introspection IDOR via <code>/realms/{realm}/protocol/openid-connect/token/introspect</code>  any confidential OAuth client can introspect tokens issued to other clients, leaking full PII and session metadata (username, email, sub, roles, session state) without authorization. Fixed in Keycloak 26.6.3. (<a href="https://www.cve.org/CVERecord?id=CVE-2026-37979" target="_blank">CVE-2026-37979</a>)</td>
+    <td>Cross-client token introspection IDOR via <code>/realms/{realm}/protocol/openid-connect/token/introspect</code> - any confidential OAuth client can introspect tokens issued to other clients, leaking full PII and session metadata (username, email, sub, roles, session state) without authorization. Fixed in Keycloak 26.6.3. (<a href="https://www.cve.org/CVERecord?id=CVE-2026-37979" target="_blank">CVE-2026-37979</a>)</td>
     <td>YesWeHack</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🐹 <b>Go</b> (golang/x/image)</td>
-    <td>VP8L decoder validation-ordering flaw — dimension check ran <i>after</i> a 1 GiB allocation instead of before. Credited by the Go team in <a href="https://github.com/golang/go/issues/80063" target="_blank">golang/go#80063</a>; fix landed in CL 792240. Classified as a hardening measure.</td>
+    <td>VP8L decoder validation-ordering flaw - dimension check ran <i>after</i> a 1 GiB allocation instead of before. Credited by the Go team in <a href="https://github.com/golang/go/issues/80063" target="_blank">golang/go#80063</a>; fix landed in CL 792240. Classified as a hardening measure.</td>
     <td>Google OSS VRP</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scanner)</td>
-    <td>Enabled Swift PackageResolved plugin to detect SwiftURL ecosystem CVEs — fixing zero CVE matches for SPM packages previously misidentified as CocoaPods (<a href="https://github.com/google/osv-scanner/pull/2801" target="_blank">PR #2801</a>)</td>
+    <td>Enabled Swift PackageResolved plugin to detect SwiftURL ecosystem CVEs - fixing zero CVE matches for SPM packages previously misidentified as CocoaPods (<a href="https://github.com/google/osv-scanner/pull/2801" target="_blank">PR #2801</a>)</td>
     <td>Google OSS VRP</td>
     <td>2026</td>
   </tr>
@@ -221,13 +221,13 @@
   </tr>
   <tr>
     <td>🎯 <b>YesWeHack Dojo #49</b></td>
-    <td>Challenge Winner — exploitation chain achieving restricted file access</td>
+    <td>Challenge Winner - exploitation chain achieving restricted file access</td>
     <td>YesWeHack Dojo</td>
     <td>2026</td>
   </tr>
   <tr>
     <td>🎯 <b>YesWeHack Dojo #50</b></td>
-    <td>Challenge Winner — bypass of security controls with bonus points awarded</td>
+    <td>Challenge Winner - bypass of security controls with bonus points awarded</td>
     <td>YesWeHack Dojo</td>
     <td>2026</td>
   </tr>
@@ -237,8 +237,8 @@
 
 <h3 align="left">Connect with me:</h3>
 <p align="left">
-  <a href="https://www.linkedin.com/in/herdiyan-adam-putra" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn" height="30" width="40" /></a>
-  <a href="https://www.instagram.com/herdiyanitdev/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="Instagram" height="30" width="40" /></a>
+  <a href="https://www.linkedin.com/in/herdiyan-adam-putra" target="_blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn" height="30" width="40" /></a>
+  <a href="https://www.instagram.com/herdiyanitdev/" target="_blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="Instagram" height="30" width="40" /></a>
 </p>
 
 ---
