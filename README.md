@@ -39,6 +39,12 @@
     <th>Platform</th>
     <th>Year</th>
   </tr>
+    <tr>
+    <td>🔷 <b>Google OSS VRP</b> (dart-lang/sdk)</td>
+    <td>Applied the DevTools server Origin check to all <code>api/*</code> methods in <code>package:dds</code> (previously scoped to <code>/api/sse</code> only). A cross-origin request from any website could reach handlers that run <code>flutter analyze --android</code> / <code>xcodebuild</code> against an attacker-chosen path, since the Host check alone cannot tell a hostile page from DevTools itself. Now returns 403 before any handler runs. (<a href="https://github.com/dart-lang/sdk/pull/64077" target="_blank">PR #64077</a> · <a href="https://dart.googlesource.com/sdk/+/a8df0e37095d4b432d805b6ea4910224dd4ac145" target="_blank">commit a8df0e3</a>, landed via CL 538360)</td>
+    <td>Google OSS VRP (PRP)</td>
+    <td>2026</td>
+  </tr>
   <tr>
     <td>🔬 <b>Google OSS VRP</b> (osv-scalibr)</td>
     <td>Added new <code>python/condaenv</code> extractor for Conda declarative environments (<code>environment.yml</code> / <code>environment.yaml</code>), closing a previously unsupported software inventory gap. Increased default inventory coverage by 90.5% across 12 real-world repositories, identifying 636 previously missed unique PURLs. OSV API matching across 194 manifests returned 2,620 advisory records and 1,229 distinct CVEs, subject to Conda-to-PyPI mapping limitations. (<a href="https://github.com/google/osv-scalibr/pull/2552" target="_blank">PR #2552</a>, merged via Copybara)</td>
